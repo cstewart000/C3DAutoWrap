@@ -1,0 +1,8 @@
+{
+  "DefaultBatterSlope": "2:1",
+  "MinTransitionDistance": 5.0,
+  "DefaultTransitionLength": 20.0,
+  "WallOffsetDistance": 0.5,
+  "DaylightStepSize": 1.0,
+  "MaxDaylightSearchDistance": 200.0
+}

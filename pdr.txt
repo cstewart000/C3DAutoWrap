@@ -1,0 +1,90 @@
+Product Requirements Document (PRD)
+Project Name: Civil3D AutoBatter Wrap
+Version: 1.0
+Author: [Your Name]
+Date: [Today]
+1. Overview / Objective
+Create a Civil 3D .NET (NETLOAD) plugin that automatically detects and fixes "unnatural grading terminations" (e.g., grading that abruptly ends against a retaining wall) by generating clean batter/slope wrap-arounds at the ends of the wall.
+Goal: Reduce manual grading work at retaining wall ends by auto-creating transition feature lines + grading objects that slope back to the target surface.
+2. Scope (MVP)
+In Scope:
+
+User selects (or the tool detects) a retaining wall segment (defined by 1–2 Feature Lines representing top and bottom of wall).
+User selects the adjacent grading Feature Line(s) that terminate unnaturally.
+Tool creates transition Feature Lines at each end of the wall.
+Applies user-defined batter slope (e.g., 2:1 or 3:1) until it daylights to a target surface.
+Adds the new gradings to the existing Grading Group / Surface.
+Provides undo support and basic error reporting.
+
+Out of Scope (Phase 2):
+
+Fully automatic detection without user selection.
+Corridor integration.
+Complex curved walls.
+Volume reporting.
+
+3. User Workflow
+
+Load the plugin (NETLOAD).
+Run command: AUTOBATTERWRAP (or via ribbon button).
+Prompt: Select Retaining Wall Feature Line(s) → Select Grading Feature Line(s) → Select Target Surface.
+Prompt for parameters: Batter slope (rise:run), Transition length (optional), Grading Criteria name.
+Tool generates the wrap-arounds and rebuilds the surface.
+Show success message with number of grading objects created.
+
+4. Technical Requirements
+Platform:
+
+Autodesk Civil 3D 2022–2026 (target latest stable)
+.NET Framework / .NET 8 (compatible with Civil 3D)
+C# Class Library project
+
+Key Civil 3D API Objects to Use:
+
+Autodesk.Civil.ApplicationServices.CivilApplication
+FeatureLine (create, stepped offset, set elevations/grades)
+GradingGroup, GradingCriteria, Grading
+TinSurface / Surface (target surface, add breaklines)
+Transactions for all database modifications
+
+Core Logic:
+
+Get endpoints of the wall Feature Line.
+Create perpendicular or angled transition Feature Lines at each end.
+Use small horizontal offset for any near-vertical wall faces.
+Create Grading objects from transition Feature Lines targeting the selected surface at the specified slope.
+Handle both cut and fill scenarios.
+
+Configuration / Settings:
+
+Default batter slope (configurable)
+Minimum transition distance
+Option to create infill regions if needed
+
+Error Handling:
+
+Validate selections (must be Feature Lines)
+Check for existing Grading Group
+Graceful failure with user-friendly messages
+Transaction rollback on error
+
+5. UI / Commands
+
+Primary command: AUTOBATTERWRAP
+Optional: Palette or Ribbon panel with settings
+Use Editor.GetEntity() / GetSelectionSets() for input
+
+6. Acceptance Criteria
+
+Successfully creates batter wraps on a simple straight retaining wall example.
+New gradings daylight cleanly to target surface.
+No surface triangulation errors introduced.
+Works with standard Civil 3D Grading Groups.
+Plugin loads cleanly and is unloadable.
+
+7. Future Enhancements
+
+Auto-detection of wall ends.
+Support for closed Feature Lines / pads.
+Integration with Grading Optimization.
+Batch processing multiple walls.

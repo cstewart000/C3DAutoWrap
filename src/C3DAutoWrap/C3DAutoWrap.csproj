@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <RootNamespace>C3DAutoWrap</RootNamespace>
+    <AssemblyName>C3DAutoWrap</AssemblyName>
+    <OutputType>Library</OutputType>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Civil3DLibDir Condition="Exists('$(Civil3DInstallDir)\acdbmgd.dll')">$(Civil3DInstallDir)</Civil3DLibDir>
+    <Civil3DC3dLibDir Condition="Exists('$(Civil3DInstallDir)\C3D\AeccDbMgd.dll')">$(Civil3DInstallDir)\C3D</Civil3DC3dLibDir>
+    <Civil3DLibDir Condition="'$(Civil3DLibDir)' == ''">$(MSBuildThisFileDirectory)..\..\lib\civil3d-2026</Civil3DLibDir>
+    <Civil3DC3dLibDir Condition="'$(Civil3DC3dLibDir)' == ''">$(Civil3DLibDir)</Civil3DC3dLibDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.WindowsDesktop.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="accoremgd">
+      <HintPath>$(Civil3DLibDir)\accoremgd.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="acdbmgd">
+      <HintPath>$(Civil3DLibDir)\acdbmgd.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="acmgd">
+      <HintPath>$(Civil3DLibDir)\acmgd.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="AeccDbMgd">
+      <HintPath>$(Civil3DC3dLibDir)\AeccDbMgd.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="AeccLandMgd">
+      <HintPath>$(Civil3DC3dLibDir)\AeccLandMgd.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="C3DAutoWrap.config.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+</Project>
